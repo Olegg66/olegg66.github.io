@@ -3,8 +3,8 @@
   const data = window.PORTFOLIO;
   if (!data) return;
   const main = document.querySelector('#main');
-  const pages = ['about', 'education', 'publications', 'career', 'awards'];
-  const pageTitles = {about: 'About', education: 'Education', publications: 'Publications', career: 'Career', awards: 'Awards'};
+  const pages = ['about', 'education', 'publications', 'media', 'career', 'awards'];
+  const pageTitles = {about: 'About', education: 'Education', publications: 'Publications', media: 'Media Coverage', career: 'Career', awards: 'Awards'};
   const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
   const safeUrl = value => /^(https?:\/\/|mailto:)/i.test(value) || /^(assets\/)[a-z0-9_./-]+$/i.test(value) ? escape(value) : '#';
   const external = (url, label, cls = 'text-link') => `<a class="${cls}" href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}</a>`;
@@ -25,7 +25,7 @@
         <div class="portrait-column"><figure class="portrait-frame"><img src="${safeUrl(p.portrait)}" alt="${escape(p.portraitAlt)}" width="680" height="800">${p.portraitIsPlaceholder ? '<figcaption class="portrait-caption"><span class="small-square" aria-hidden="true"></span>A place for your portrait</figcaption>' : ''}</figure><div class="current-position"><p class="overline">CURRENTLY</p><p>${escape(p.current)}</p><span>${escape(p.institution)}</span></div></div>
       </div>
       <section class="research-interests" aria-labelledby="interests-title"><div class="section-title"><h2 id="interests-title">Following the physics.<br><span>Building the methods.</span></h2><p>${escape(p.biography)}</p></div><div class="interest-grid">${data.interests.map(i => `<article class="interest-card"><svg class="interest-icon" viewBox="0 0 32 32" aria-hidden="true">${icons[i.icon] || icons.wave}</svg><h3>${escape(i.title)}</h3><p>${escape(i.text)}</p></article>`).join('')}</div></section>
-      <section class="explore-strip" aria-label="Explore this portfolio"><div><p class="eyebrow">A CLOSER LOOK</p><h2>A little more about my work.</h2></div><div class="explore-links"><a href="#education">Education</a><a href="#career">Career</a><a href="#awards">Awards</a></div></section>
+      <section class="explore-strip" aria-label="Explore this portfolio"><div><p class="eyebrow">A CLOSER LOOK</p><h2>A little more about my work.</h2></div><div class="explore-links"><a href="#education">Education</a><a href="#career">Career</a><a href="#awards">Awards</a><a href="#media">Media Coverage</a></div></section>
     </section>`;
   }
   function education() {
@@ -39,13 +39,19 @@
   }
   function career() {
     return `<section class="page inner-page" data-section="career">${heading('EXPERIENCE & CONTRIBUTIONS', 'Career<span>.</span>', 'Applying quantitative thinking to practical problems. Expand a role to see my contributions.')}
-      <div class="career-list">${data.career.map(c=>`<details class="career-card" id="${escape(c.id)}"><summary><span class="company-icon" aria-hidden="true">${escape(c.abbreviation)}</span><span class="career-heading"><span class="overline">${escape(c.dates)}</span><span class="career-role">${escape(c.role)}</span><span class="career-company">${escape(c.company)}</span></span><span class="career-type">${escape(c.type)}</span>${plus}</summary><div class="career-content"><p>${escape(c.introduction)}</p><h2>What I worked on</h2><ul>${c.bullets.map(b=>`<li>${escape(b)}</li>`).join('')}</ul><div class="tag-list">${c.tags.map(t=>`<span>${escape(t)}</span>`).join('')}</div></div></details>`).join('')}</div><div class="next-chapter"><span class="chapter-plus" aria-hidden="true">+</span><div><h2>The next chapter.</h2><p>${escape(data.careerPlaceholder)}</p><span>PLACEHOLDER FOR A FUTURE ENTRY</span></div></div><aside class="career-research"><div><p class="eyebrow">ALONGSIDE MY PROFESSIONAL WORK</p><h2>Research is a through line.</h2><p>My publications bring together physical modeling, scientific computing and machine learning.</p></div><a href="#publications" class="button secondary">Explore the research</a></aside></section>`;
+      <div class="career-list">${data.career.map(c=>`<details class="career-card" id="${escape(c.id)}"><summary><span class="company-icon" aria-hidden="true">${escape(c.abbreviation)}</span><span class="career-heading"><span class="overline">${escape(c.dates)}</span><span class="career-role">${escape(c.role)}</span><span class="career-company">${escape(c.company)}</span></span><span class="career-type">${escape(c.type)}</span>${plus}</summary><div class="career-content"><p>${escape(c.introduction)}</p><h2>What I worked on</h2><ul>${c.bullets.map(b=>`<li>${escape(b)}</li>`).join('')}</ul><div class="tag-list">${c.tags.map(t=>`<span>${escape(t)}</span>`).join('')}</div></div></details>`).join('')}</div>${data.careerPlaceholder ? `<div class="next-chapter"><span class="chapter-plus" aria-hidden="true">+</span><div><h2>The next chapter.</h2><p>${escape(data.careerPlaceholder)}</p><span>PLACEHOLDER FOR A FUTURE ENTRY</span></div></div>` : ''}<aside class="career-research"><div><p class="eyebrow">ALONGSIDE MY PROFESSIONAL WORK</p><h2>Research is a through line.</h2><p>My publications bring together physical modeling, scientific computing and machine learning.</p></div><a href="#publications" class="button secondary">Explore the research</a></aside></section>`;
   }
   function awards() {
     return `<section class="page inner-page" data-section="awards">${heading('RECOGNITION & MILESTONES', 'Awards & achievements<span>.</span>', 'Selected recognition in research, data science and physics. Expand an award for more context.')}
       <div class="list-context"><span>SELECTED AWARDS & COMPETITIONS</span><span>${data.awards.length} distinctions</span></div><div class="award-list">${data.awards.map(a=>`<details class="award-card" id="${escape(a.id)}"><summary><span class="award-year">${escape(a.year)}</span><span class="award-heading"><span class="award-title">${escape(a.title)}</span><span class="award-organisation">${escape(a.organisation)}</span></span><span class="award-category">${escape(a.category)}</span>${plus}</summary><div class="award-content"><p>${escape(a.description)}</p>${placeholder(a.placeholder)}</div></details>`).join('')}</div></section>`;
   }
-  const templates = {about, education, publications, career, awards};
+  function media() {
+    const coverage = data.media || [];
+    return `<section class="page inner-page" data-section="media">${heading('RESEARCH IN THE NEWS', 'Media Coverage<span>.</span>', 'Selected reporting on my research in ocean sensing and geophysics. Headlines are presented in English; the original articles are in Russian.')}
+      <div class="list-context"><span>SELECTED PRESS COVERAGE</span><span>${coverage.length} features · 2025–2026</span></div>
+      <div class="media-list">${coverage.map(m => `<article class="media-card" id="${escape(m.id)}"><div class="media-outlet"><span class="media-publisher">${escape(m.outlet)}</span><span class="media-year">${escape(m.year)}</span></div><div class="media-body"><p class="media-meta">${escape(m.category)} <span aria-hidden="true">/</span> ${escape(m.language)} original</p><h2>${external(m.url, m.title, 'media-title-link')}</h2><p class="media-description">${escape(m.description)}</p><div class="media-actions">${external(m.url, 'Read coverage', 'button primary compact')}<a href="#publications/${escape(m.publicationId)}" class="button secondary compact">Related publication</a></div><p class="media-related">Related research: ${escape(m.relatedLabel)}</p></div></article>`).join('')}</div></section>`;
+  }
+  const templates = {about, education, publications, media, career, awards};
   main.innerHTML = pages.map(p=>templates[p]()).join('');
   document.querySelectorAll('[data-contact]').forEach(a=>{
     const type=a.dataset.contact; a.href=type==='email' ? 'mailto:'+data.profile.email : data.profile[type];
