@@ -39,3 +39,35 @@
  .media-body h2{font-size:22px;line-height:1.4}.media-description{font-size:15px;margin-top:14px;margin-bottom:20px}
  .media-related{font-size:12px}.media-actions .button{font-size:12px;padding:11px 13px}
 }
+
+/* A vertical graduation portrait beside the education timeline. */
+.education-layout{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(290px,1fr);grid-template-areas:'timeline portrait';gap:54px;align-items:start}
+.education-layout>.education-list{grid-area:timeline;min-width:0}
+.education-portrait{grid-area:portrait;min-width:0}
+.education-photo-frame{position:relative;overflow:hidden;border:1px solid #d5deeb;border-radius:5px;background:#e6edf7}
+.education-photo-frame img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 25%}
+.education-photo-label{position:absolute;left:17px;right:17px;bottom:18px;width:fit-content;max-width:calc(100% - 34px);padding:8px 11px;background:#ffffffdf;border:1px solid #fff;border-radius:3px;color:#596b85;font-size:12px;line-height:1.6}
+.education-portrait figcaption{padding:21px 0 0}
+.education-photo-school{font-family:var(--serif);font-size:23px;line-height:1.35;letter-spacing:-.4px;margin-top:8px}
+.education-layout .education-row{grid-template-columns:106px minmax(0,1fr);gap:22px;padding:29px 0}
+.education-layout .education-date>p{font-size:13px}
+.education-layout .education-body{grid-template-columns:44px minmax(0,1fr);gap:18px}
+.education-layout .institution-icon{width:44px;height:44px;font-size:16px}
+.education-layout .education-body h2{font-size:22px}
+@media(max-width:1100px){.education-layout{gap:34px;grid-template-columns:minmax(0,1.4fr) minmax(280px,1fr)}.education-layout .education-row{grid-template-columns:94px minmax(0,1fr);gap:18px}.education-layout .education-body{grid-template-columns:39px minmax(0,1fr);gap:14px}.education-layout .institution-icon{width:39px;height:39px;font-size:15px}.education-layout .education-body h2{font-size:20px}}
+@media(max-width:1000px){
+ .education-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'portrait' 'timeline';gap:35px}
+ .education-portrait{width:100%;max-width:420px;justify-self:center}
+ .education-layout .education-row{grid-template-columns:170px minmax(0,1fr);gap:25px;padding:30px 0}
+ .education-layout .education-body{display:grid;grid-template-columns:48px minmax(0,1fr);gap:21px}
+ .education-layout .institution-icon{width:48px;height:48px;font-size:17px;margin:0}
+ .education-layout .education-body h2{font-size:22px}
+}
+@media(max-width:600px){
+ .education-layout{gap:30px}.education-portrait{max-width:390px}.education-portrait figcaption{padding-top:17px}
+ .education-photo-school{font-size:22px}.education-photo-label{font-size:11px;left:14px;right:14px;bottom:14px;max-width:calc(100% - 28px)}
+ .education-layout .education-row{grid-template-columns:minmax(0,1fr);gap:18px;padding:27px 0}
+ .education-layout .education-body{grid-template-columns:43px minmax(0,1fr);gap:17px}
+ .education-layout .institution-icon{width:43px;height:43px;font-size:15px}
+ .education-layout .education-body h2{font-size:20px}
+}

@@ -29,8 +29,15 @@
     </section>`;
   }
   function education() {
+    // Optional field in content.js: graduationPhoto: "assets/graduation.jpg"
+    // JPG, JPEG, PNG and WebP files are supported as well as SVG.
+    const graduationPhoto = data.graduationPhoto || 'assets/graduation-placeholder.svg';
+    const graduationIsPlaceholder = graduationPhoto.endsWith('graduation-placeholder.svg');
     return `<section class="page inner-page" data-section="education">${heading('BACKGROUND & TRAINING', 'Education<span>.</span>', 'From a foundation in physics to computational and data science.')}
-      <div class="education-list">${data.education.map(e => `<article class="education-row"><div class="education-date"><p>${escape(e.dates)}</p><span class="status ${e.status === 'IN PROGRESS' ? 'current' : ''}">${escape(e.status)}</span></div><div class="education-body"><div class="institution-icon" aria-hidden="true">${escape(e.abbreviation)}</div><div><p class="overline">${escape(e.type)}</p><h2>${escape(e.degree)}</h2><p class="institution">${escape(e.institution)}</p><p class="education-description">${escape(e.description)}</p>${placeholder(e.placeholder)}</div></div></article>`).join('')}</div>
+      <div class="education-layout">
+        <figure class="education-portrait"><div class="education-photo-frame"><img src="${safeUrl(graduationPhoto)}" alt="${graduationIsPlaceholder ? 'Placeholder for a graduation portrait' : escape(data.graduationPhotoAlt || 'Oleg Ponomarev in a graduation gown, holding his diploma')}" width="600" height="800">${graduationIsPlaceholder ? '<span class="education-photo-label">A place for your graduation portrait</span>' : ''}</div><figcaption><p class="eyebrow">GRADUATION</p><p class="education-photo-school">Lomonosov Moscow State University</p></figcaption></figure>
+        <div class="education-list">${data.education.map(e => `<article class="education-row"><div class="education-date"><p>${escape(e.dates)}</p><span class="status ${e.status === 'IN PROGRESS' ? 'current' : ''}">${escape(e.status)}</span></div><div class="education-body"><div class="institution-icon" aria-hidden="true">${escape(e.abbreviation)}</div><div><p class="overline">${escape(e.type)}</p><h2>${escape(e.degree)}</h2><p class="institution">${escape(e.institution)}</p><p class="education-description">${escape(e.description)}</p>${placeholder(e.placeholder)}</div></div></article>`).join('')}</div>
+      </div>
       <section class="skills-section" aria-labelledby="skills-title"><p class="eyebrow">RESEARCH TOOLKIT</p><h2 id="skills-title">Tools I work with.</h2><div class="skills-grid">${data.skills.map(s=>`<div><h3>${escape(s.label)}</h3><p>${escape(s.items)}</p></div>`).join('')}</div></section></section>`;
   }
   function publications() {
