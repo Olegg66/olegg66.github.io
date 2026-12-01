@@ -2,6 +2,7 @@
    Image paths are relative to index.html. Replace the SVG placeholders with your own files.
    Set placeholder to an empty string after filling in the missing details. */
 window.PORTFOLIO = {
+   graduationPhoto: "assets/IMG_20260701_211027_200.png",
   "profile": {
     "name": "Oleg V. Ponomarev",
     "firstName": "Oleg",
