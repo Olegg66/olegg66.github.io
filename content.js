@@ -15,7 +15,7 @@ window.PORTFOLIO = {
     "institution": "Sberbank CIB · PhD student at Skoltech",
     "portrait": "assets/photo (1).jpg",
     "portraitAlt": "Placeholder for a portrait of Oleg Ponomarev",
-    "portraitIsPlaceholder": true,
+    "portraitIsPlaceholder": false,
     "email": "bumerangxfox@gmail.com",
     "github": "https://github.com/Olegg66",
     "telegram": "https://t.me/jointherain",
