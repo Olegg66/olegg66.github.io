@@ -71,3 +71,6 @@
  .education-layout .institution-icon{width:43px;height:43px;font-size:15px}
  .education-layout .education-body h2{font-size:20px}
 }
+.education-photo-label {
+  display: none;
+}
