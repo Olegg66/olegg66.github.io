@@ -13,7 +13,7 @@ window.PORTFOLIO = {
     "biography": "My work connects physical insight with data-driven methods. I develop models for ocean sensing and geophysical waves, build ML and LLM applications, and design statistically grounded experiments.",
     "current": "Quant (Data Science) · Global Markets",
     "institution": "Sberbank CIB · PhD student at Skoltech",
-    "portrait": "assets/portrait-placeholder.svg",
+    "portrait": "assets/photo (1).jpg",
     "portraitAlt": "Placeholder for a portrait of Oleg Ponomarev",
     "portraitIsPlaceholder": true,
     "email": "bumerangxfox@gmail.com",
