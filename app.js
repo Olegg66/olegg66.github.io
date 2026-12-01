@@ -31,8 +31,8 @@
   function education() {
     // Optional field in content.js: graduationPhoto: "assets/graduation.jpg"
     // JPG, JPEG, PNG and WebP files are supported as well as SVG.
-    const graduationPhoto = data.graduationPhoto || 'assets/graduation-placeholder.svg';
-    const graduationIsPlaceholder = graduationPhoto.endsWith('graduation-placeholder.svg');
+    const graduationPhoto = data.graduationPhoto || 'assets/IMG_20260701_211027_200.png';
+    const graduationIsPlaceholder = graduationPhoto.endsWith('IMG_20260701_211027_200.png');
     return `<section class="page inner-page" data-section="education">${heading('BACKGROUND & TRAINING', 'Education<span>.</span>', 'From a foundation in physics to computational and data science.')}
       <div class="education-layout">
         <figure class="education-portrait"><div class="education-photo-frame"><img src="${safeUrl(graduationPhoto)}" alt="${graduationIsPlaceholder ? 'Placeholder for a graduation portrait' : escape(data.graduationPhotoAlt || 'Oleg Ponomarev in a graduation gown, holding his diploma')}" width="600" height="800">${graduationIsPlaceholder ? '<span class="education-photo-label">A place for your graduation portrait</span>' : ''}</div><figcaption><p class="eyebrow">GRADUATION</p><p class="education-photo-school">Lomonosov Moscow State University</p></figcaption></figure>
