@@ -96,7 +96,7 @@ window.PORTFOLIO = {
       "result": "MCC = 0.90 ± 0.06; 15 malfunctioning stations detected out of 139.",
       "doi": "10.1109/JOE.2026.3686725",
       "code": "https://github.com/Olegg66/SNET-malfunc",
-      "image": "assets/sensor-network.svg",
+      "image": "assets/map100.png",
       "imageAlt": "Conceptual illustration of sensor signals and a seafloor monitoring network",
       "caption": "Conceptual illustration · replace with a figure from the paper.",
       "placeholder": "Add a figure-specific explanation or a more detailed account of the scientific contribution."
@@ -113,7 +113,7 @@ window.PORTFOLIO = {
       "result": "130× speedup on a 16 GB GPU; orientations estimated for all 139 S-net stations.",
       "doi": "10.1007/s00024-026-03975-4",
       "code": "https://github.com/Olegg66/Seismometer_orientation",
-      "image": "assets/sensor-orientation.svg",
+      "image": "assets/bigpic_4.png",
       "imageAlt": "Conceptual illustration of a seafloor seismometer with rotated coordinate axes",
       "caption": "Conceptual illustration · replace with a figure from the paper.",
       "placeholder": "Add a short explanation of the orientation criterion and the main validation result."
@@ -130,7 +130,7 @@ window.PORTFOLIO = {
       "result": "Sole-author peer-reviewed publication.",
       "doi": "10.1007/s00024-025-03738-7",
       "code": "",
-      "image": "assets/lamb-waves.svg",
+      "image": "assets/LCO_RAW_axes.png",
       "imageAlt": "Conceptual illustration of atmospheric wave fronts spreading from a volcanic source",
       "caption": "Conceptual illustration · replace with a figure from the paper.",
       "placeholder": "Add the main analytical result, the physical interpretation and a representative figure."
